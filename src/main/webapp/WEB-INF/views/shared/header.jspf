@@ -1,0 +1,55 @@
+<%@ page contentType="text/html; charset=UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title><c:out value="${pageTitle}"/> | GiftWise</title>
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/site.css">
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="nav-shell">
+                <a class="brand" href="${pageContext.request.contextPath}/home">GiftWise</a>
+                <nav aria-label="Main navigation">
+                    <c:choose>
+                        <c:when test="${sessionScope.user.role == 'ADMIN'}">
+                            <c:if test="${adminAvailable}">
+                                <a href="${pageContext.request.contextPath}/admin">Overview</a>
+                                <a href="${pageContext.request.contextPath}/admin/gifts">Gift catalogue</a>
+                            </c:if>
+                        </c:when>
+                        <c:otherwise>
+                            <a href="${pageContext.request.contextPath}/home">Home</a>
+                            <c:if test="${findAvailable}">
+                                <a href="${pageContext.request.contextPath}/find">Find a gift</a>
+                            </c:if>
+                            <c:if test="${not empty sessionScope.user and savedAvailable}">
+                                <a href="${pageContext.request.contextPath}/saved">Saved gifts</a>
+                            </c:if>
+                        </c:otherwise>
+                    </c:choose>
+                </nav>
+                <div class="account">
+                    <c:choose>
+                        <c:when test="${empty sessionScope.user}">
+                            <a href="${pageContext.request.contextPath}/login">Sign in</a>
+                            <a class="btn small" href="${pageContext.request.contextPath}/register">Register</a>
+                        </c:when>
+                        <c:otherwise>
+                            <span class="user-name"><c:out value="${sessionScope.user.fullName}"/></span>
+                            <form method="post" action="${pageContext.request.contextPath}/logout">
+                                <input type="hidden" name="csrf" value="${sessionScope.csrf}">
+                                <button class="btn outline small" type="submit">Sign out</button>
+                            </form>
+                        </c:otherwise>
+                    </c:choose>
+                </div>
+            </div>
+        </header>
+        <main class="shell">
+            <c:if test="${not empty notice}">
+                <div class="alert success" role="status"><c:out value="${notice}"/></div>
+            </c:if>

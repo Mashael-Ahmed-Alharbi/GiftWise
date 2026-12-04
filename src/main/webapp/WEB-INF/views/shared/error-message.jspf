@@ -1,0 +1,3 @@
+<c:if test="${not empty error}">
+    <div class="alert error" role="alert" id="form-error"><c:out value="${error}"/></div>
+</c:if>
